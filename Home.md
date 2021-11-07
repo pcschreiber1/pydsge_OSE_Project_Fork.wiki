@@ -1,8 +1,30 @@
 # Our Style Guidelines for Docstrings
 
 ## Normal functions
+* for smaller functions
+```python
+def cobb_douglas(x1, x2, gamma1, gamma2, a):
+    """Calculate the output of a Cobb-Douglas production function.
+    
+    Args:
+        x1 (float): First input factor
+        x2 (float): Second input factor
+        gamma1 (float): First exponent
+        gamma2 (float): Second exponent
+        a (float): Total factor productivity
+        
+    Returns:
+        float: The output of the Cobb-Douglas production function
+        
+    """
+    out = a * x1 ** gamma1 * x2 ** gamma2
+    return out
+
+```
+
 * for key (complex functions)
-<pre> def get_log_like_func(params, options, df, return_scalar=True):
+```python
+def get_log_like_func(params, options, df, return_scalar=True):
     """Get the criterion function for maximum likelihood estimation.
     Return a version of the likelihood functions in respy where all arguments
     except the parameter vector are fixed with :func:`functools.partial`. Thus the
@@ -88,20 +110,10 @@
         return_scalar=return_scalar,
     )
 
-    return criterion_function </pre>
+    return criterion_function
+```
 
-* For small auxilliary functions
-<pre> less_complex_function(a, b):
-    """Get the criterion function for maximum likelihood estimation.
-    Parameters
-    ----------
-    a : XYZ
-    b : XYZ
-    Returns
-    -------
-    rslt : float
-    """
-    return XYZ </pre>
+
 
 
 
@@ -109,12 +121,15 @@
 
 ## Tests
 * For a simple test
-<pre>def test_answer():
+```python
+def test_answer():
      """ Scenario: Give func input 3 and check that output is 5   """
-     assert func(3) == 5, "use case" </pre>
+     assert func(3) == 5, "use case"
+```
 
 * For a more complex test
-<pre>def test_answer():
+```python
+def test_answer():
      """ Scenario:
      * Create a file named a.txt in the local folder with
        "old" contents
@@ -122,4 +137,5 @@
      * Synchronize the remote and local folders
      * Check that `a.txt` has been updated
      """
-     assert func(4) == 5 </pre>
+     assert func(4) == 5
+```
